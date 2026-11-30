@@ -71,3 +71,14 @@ Não desconectar a conexão de teste, não escolher/registrar número, não envi
 
 - Falha de abertura no Safari iOS (nada abria, tela "Conectando"): **corrigida** em `5e6b850` (abertura no toque explícito). O bloqueio de onboarding **permanece**.
 - Leitura: mesmo bloqueio em navegador, dispositivo, parâmetros do SDK e contas diferentes. Favorece restrição do lado da Meta; a causa exata **não está confirmada** (só a Meta pode confirmar).
+
+## Reteste (30/11/2026) — bloqueio SUPERADO
+Navegador do app, conta pessoal do dono + conta do dono no La Pelve (piloto). Nada vinculado, nenhum número digitado, nada enviado.
+- Embedded Signup (config 4693096200923752): abriu "Conecte sua conta facilmente a Lucksrei" → Continuar → **"Adicione seu número de telefone do WhatsApp"** (BR +55, SMS ou ligação). Session ID `01a22bf6-7de5-704f-9359-c417e9b47c7f`. A tela "Lucksrei não pode integrar clientes no momento" (17/11) NÃO apareceu. Cancelado por nós; a página registrou "conexão cancelada".
+- Painel (Casos de uso → Integração de Provedor de Tecnologia): carrega (sem erro 1007), "Agora você é um Provedor de Tecnologia", 2 de 2 etapas; Business Verification Aprovada; App Review aprovado.
+- Configurador de cadastro incorporado: "Integridade — Sua empresa foi autorizada a continuar com a integração"; "Agora você pode usar este app na produção". Versão do cadastro **v4**, versão das informações da sessão 3, Tipo de recurso **Nenhum**.
+- Business Verification: Verificada (04/10/2026). Aviso "WhatsApp needs more information" continua no portfólio (detalhe não abriu no painel).
+- Access Verification: sem tela direta (`/<business>/access-verification/` dá "Página não encontrada"); último alerta do app segue "Em análise" (04/10). Não confirmado.
+- Causa da mudança: não confirmada. Coincide com o item "Integridade" agora autorizado; não sabemos o que o liberou.
+- Chamados 29569203806031459 e 29067602789565652: não localizados no painel de bugs (0 abertos); sem atualização verificável.
+- Coexistence: a tela de número NÃO ofereceu "usar app WhatsApp Business existente". Hipótese (não testada): o `extras.version:'v5'` do nosso HTML não bate com a config em v4 / Recurso "Nenhum"; a doc oficial pede `featureType:'whatsapp_business_app_onboarding'`. Correção proposta, NÃO aplicada.
