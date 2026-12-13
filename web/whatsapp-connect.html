@@ -153,7 +153,7 @@
           say(t.cancelled, true);
           el('go').disabled = false;
         }
-      }, { config_id: cfg.config_id, response_type: 'code', override_default_response_type: true, extras: { setup: {}, version: 'v5' } });
+      }, { config_id: cfg.config_id, response_type: 'code', override_default_response_type: true, extras: { setup: {}, featureType: 'whatsapp_business_app_onboarding', sessionInfoVersion: '3' } });
     });
   }).catch(function () { say(t.failed, true); });
 })();
