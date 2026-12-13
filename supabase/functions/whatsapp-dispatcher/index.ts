@@ -31,7 +31,7 @@ Deno.serve(
         reconciliation: createSupabaseReconciliationPort(client),
         dispatch: {
           store: createSupabaseDispatchStore(client),
-          provider: createMetaWhatsappProvider({ graphApiVersion: config.graphApiVersion, timeoutMs: 10_000 }),
+          provider: createMetaWhatsappProvider({ graphApiVersion: config.graphApiVersion, timeoutMs: 25_000 }),
           templates: config.templates,
           now: () => new Date(),
         },
